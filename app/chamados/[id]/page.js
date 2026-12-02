@@ -56,7 +56,7 @@ export default function DetalheChamado() {
       <p className={styles.info}>
         {chamado.status} status · {chamado.prioridade} prioridade
       </p>
-      <p>{chamado.modo}</p>
+      <p>{chamado.descricao}</p>
       <div className={styles.acoes}>
         <Botao variante="secundario" type="button" onClick={() => router.back()}>
           ← Voltar
