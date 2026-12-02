@@ -2,30 +2,37 @@
 
 import { useEffect, useState } from "react";
 import CardChamado from "@/components/CardChamado/CardChamado";
+import Carregando from "@/components/Carregando/Carregando";
 import FiltroCategorias from "@/components/FiltroCategorias/FiltroCategorias";
 import Mensagem from "@/components/Mensagem/Mensagem";
-import { chamados as chamadosIniciais, categorias } from "@/dados/exemplo";
+import { listarCategorias, listarChamados } from "@/lib/banco";
 import styles from "./page.module.css";
 
-// Rota "/": a listagem. A página guarda o filtro e lê os chamados salvos.
 export default function PaginaInicial() {
-  const [lista, setLista] = useState(chamadosIniciais);
+  const [chamados, setChamados] = useState([]);
+  const [categorias, setCategorias] = useState([]);
   const [categoria, setCategoria] = useState(0); // 0 = todas
+  const [carregando, setCarregando] = useState(true);
+  const [erro, setErro] = useState("");
 
+  // quando a tela abre: busca as duas listas ao mesmo tempo
   useEffect(() => {
-    const salvo = localStorage.getItem("banco-chamados");
-    if (salvo) {
-      setLista(JSON.parse(salvo));
-    } else {
-      setLista(chamadosIniciais);
-    }
+    Promise.all([listarChamados(), listarCategorias()])
+      .then(([listaChamados, listaCategorias]) => {
+        setChamados(listaChamados);
+        setCategorias(listaCategorias);
+      })
+      .catch((e) => setErro(e.message))
+      .finally(() => setCarregando(false));
   }, []);
 
-  // derivar em vez de guardar: a lista filtrada é calculada a cada render
+  if (carregando) return <Carregando />;
+  if (erro) return <Mensagem tipo="erro">{erro}</Mensagem>;
+
   const visiveis =
     categoria === 0
-      ? lista
-      : lista.filter((c) => Number(c.categoria_id) === Number(categoria));
+      ? chamados
+      : chamados.filter((r) => r.categoria_id === categoria);
 
   return (
     <>
@@ -46,3 +53,5 @@ export default function PaginaInicial() {
     </>
   );
 }
+
+//fazer o site da cor carmim com preto, tem que ter animações curtas, #b3001e a cor

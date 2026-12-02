@@ -1,33 +1,34 @@
-/* Aula 24: o globals.css fica só com a BASE do site.
-   O visual de cada componente mora no .module.css da pasta dele. */
 :root {
-  /* Paleta de Cores */
-  --cor-fundo: #F4F5EF;
-  --cor-superficie: #FFFFFF;
-  --cor-texto: #13202D;
-  --cor-texto-suave: #5B6670;
+  /* Paleta de Cores - Tema Escuro */
+  --cor-fundo: #0D0D0F;           /* Preto carvão bem escuro para o fundo da página */
+  --cor-superficie: #18181C;      /* Cinza-chumbo para cards, inputs e menus */
+  --cor-superficie-hover: #515157;
+  --cor-texto: #F4F4F6;           /* Branco suave para leitura confortável no escuro */
+  --cor-texto-suave: #A1A1AA;     /* Cinza claro para placeholders e textos secundários */
   
-  /* Marca e Ações */
-  --cor-principal: #E07A2E;
-  --cor-principal-escura: #B85F1E;
-  --cor-principal-suave: rgba(224, 122, 46, 0.15); /* Ótimo para foco e badges */
+  /* Marca e Ações (Seu vermelho como destaque principal) */
+  --cor-principal: #B3001E;
+  --cor-principal-escura: #8A0017;
+  --cor-principal-suave: rgba(179, 0, 30, 0.25); /* Foco dos inputs e badges */
+  --cor-destaque-texto: #FF4D6A;  /* Variação mais clara do seu vermelho para links/títulos */
   
-  /* Feedback */
-  --cor-perigo: #C62828;
-  --cor-ok: #2E7D32;
-  --cor-info: #1565C0;
+  /* Feedback (Ajustados para aparecerem bem no fundo escuro) */
+  --cor-perigo: #EF4444;
+  --cor-ok: #22C55E;
+  --cor-info: #3B82F6;
   
   /* Estrutura e Sombras */
-  --cor-borda: #D9DCD3;
-  --cor-borda-hover: #BEC3B6;
-  --sombra-sm: 0 1px 2px rgba(19, 32, 45, 0.05);
-  --sombra-md: 0 4px 12px rgba(19, 32, 45, 0.08);
+  --cor-borda: #2A2A32;
+  --cor-borda-hover: #3F3F4A;
+  --sombra-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --sombra-md: 0 4px 12px rgba(0, 0, 0, 0.6);
   
   /* Métricas */
   --raio: 8px;
   --espaco: 1rem;
   --transicao: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
 }
+
 
 *,
 *::before,
@@ -136,6 +137,7 @@ button:disabled {
 }
 
 /* Variação Secundária */
+/* Variação Secundária */
 .botao-secundario {
   background-color: var(--cor-superficie);
   color: var(--cor-texto);
@@ -143,9 +145,10 @@ button:disabled {
 }
 
 .botao-secundario:hover:not(:disabled) {
-  background-color: var(--cor-fundo);
+  background-color: var(--cor-superficie-hover); /* Não fica mais preto */
   border-color: var(--cor-borda-hover);
 }
+
 
 /* Container Principal */
 .conteudo {

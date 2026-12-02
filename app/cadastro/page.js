@@ -37,7 +37,13 @@ export default function Cadastro() {
     <form className={styles.login} onSubmit={enviar} noValidate>
       <h1>Criar conta</h1>
       <Mensagem tipo="erro">{erro}</Mensagem>
-      <Campo rotulo="Nome" id="nome" name="nome" value={dados.nome} onChange={mudar} />
+      <Campo
+        rotulo="Nome"
+        id="nome"
+        name="nome"
+        value={dados.nome}
+        onChange={mudar}
+      />
       <Campo
         rotulo="E-mail"
         id="email"
@@ -57,9 +63,9 @@ export default function Cadastro() {
       <Botao type="submit" disabled={enviando}>
         {enviando ? "Criando..." : "Criar conta"}
       </Botao>
-      <p className={styles.linkCadastro}>
-  Já tem conta? <Link href="/login">Entrar</Link>
-</p>
+      <p>
+        Já tem conta? <Link href="/login">Entrar</Link>
+      </p>
     </form>
   );
 }
