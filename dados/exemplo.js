@@ -20,7 +20,7 @@ export const chamados = [
     id: 2,
     titulo: "testes",
     descricao: "olha eu aqui",
-    prioridade: "Baixa",
+    prioridade: "baixa",
     status: "fechado",
     categoria_id: 2,
     categoria: "Software",

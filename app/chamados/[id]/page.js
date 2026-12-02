@@ -54,7 +54,7 @@ export default function DetalheChamado() {
       <span className={styles.categoria}>{chamado.categoria}</span>
       <h1>{chamado.titulo}</h1>
       <p className={styles.info}>
-        {chamado.tempo} min · {chamado.porcoes} porções
+        {chamado.status} status · {chamado.prioridade} prioridade
       </p>
       <p>{chamado.modo}</p>
       <div className={styles.acoes}>
@@ -78,7 +78,7 @@ export default function DetalheChamado() {
         aoConfirmar={excluir}
         aoCancelar={() => setConfirmando(false)}
       >
-        <p>"{chamado.titulo}" vai ser apagada. Não dá para desfazer.</p>
+        <p>&quot;{chamado.titulo}&quot; vai ser apagado. Não dá para desfazer.</p>
       </ModalConfirmacao>
     </article>
   );
