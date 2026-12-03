@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Campo from "@/components/Campo/Campo";
 import Botao from "@/components/Botao/Botao";
 import Mensagem from "@/components/Mensagem/Mensagem";
@@ -14,27 +14,49 @@ const VAZIO = {
   descricao: "",
 };
 
-// Um formulário só para CADASTRAR e EDITAR:
-// - cadastrar: não recebe chamadoInicial e começa vazio;
-// - editar: recebe o chamado e começa preenchido.
-// aoSalvar é da página: é ela que sabe para onde ir depois.
+const LIMITES = { titulo: 80, descricao: 500 };
+
+const PRIORIDADES = [
+  { valor: "baixa", rotulo: "Baixa" },
+  { valor: "media", rotulo: "Média" },
+  { valor: "alta", rotulo: "Alta" },
+];
+
+function Contador({ atual, max }) {
+  const perto = atual >= max * 0.9;
+  return (
+    <small
+      className={`${styles.contador} ${perto ? styles.contadorAlerta : ""}`}
+    >
+      {atual}/{max}
+    </small>
+  );
+}
+
 export default function FormChamado({
   categorias = [],
   chamadoInicial = VAZIO,
   aoSalvar,
+  aoMudar, // opcional: recebe os dados a cada alteração (pré-visualização)
 }) {
   const [dados, setDados] = useState({ ...VAZIO, ...chamadoInicial });
   const [erros, setErros] = useState({});
   const [mensagem, setMensagem] = useState("");
   const [salvando, setSalvando] = useState(false);
 
-  // um onChange para todos os campos: o name do campo diz qual chave mudar
+  useEffect(() => {
+    if (aoMudar) aoMudar(dados);
+  }, [dados, aoMudar]);
+
   const mudar = (event) => {
     const { name, value } = event.target;
-    setDados((anterior) => ({ ...anterior, [name]: value }));
+    const limite = LIMITES[name];
+    setDados((anterior) => ({
+      ...anterior,
+      [name]: limite ? value.slice(0, limite) : value,
+    }));
   };
 
-  // devolve um objeto com os erros. Objeto vazio = tudo certo.
   const validar = () => {
     const novos = {};
     if (dados.titulo.trim().length < 3) {
@@ -49,8 +71,8 @@ export default function FormChamado({
     if (String(dados.categoria_id) === "") {
       novos.categoria_id = "Escolha uma categoria.";
     }
-    if (dados.descricao.trim() === "") {
-      novos.descricao = "Descreva o problema do chamado.";
+    if (dados.descricao.trim().length < 10) {
+      novos.descricao = "Descreva o problema com pelo menos 10 letras.";
     }
     return novos;
   };
@@ -79,29 +101,41 @@ export default function FormChamado({
     <form className={styles.formulario} onSubmit={enviar} noValidate>
       <Mensagem tipo="erro">{mensagem}</Mensagem>
 
-      <Campo
-        rotulo="Título"
-        id="titulo"
-        name="titulo"
-        value={dados.titulo}
-        onChange={mudar}
-        erro={erros.titulo}
-      />
+      <div className={styles.grupo}>
+        <Campo
+          rotulo="Título"
+          id="titulo"
+          name="titulo"
+          value={dados.titulo}
+          onChange={mudar}
+          erro={erros.titulo}
+        />
+        <Contador atual={dados.titulo.length} max={LIMITES.titulo} />
+      </div>
+
+      <fieldset className={styles.prioridades}>
+        <legend>Prioridade</legend>
+        <div className={styles.opcoes}>
+          {PRIORIDADES.map((p) => (
+            <label
+              key={p.valor}
+              className={styles.opcao}
+              data-prioridade={p.valor}
+            >
+              <input
+                type="radio"
+                name="prioridade"
+                value={p.valor}
+                checked={dados.prioridade === p.valor}
+                onChange={mudar}
+              />
+              <span>{p.rotulo}</span>
+            </label>
+          ))}
+        </div>
+      </fieldset>
 
       <div className={styles.linha}>
-        <Campo
-          rotulo="Prioridade"
-          id="prioridade"
-          name="prioridade"
-          value={dados.prioridade}
-          onChange={mudar}
-          erro={erros.prioridade}
-        >
-          <option value="baixa">Baixa</option>
-          <option value="media">Média</option>
-          <option value="alta">Alta</option>
-        </Campo>
-
         <Campo
           rotulo="Status"
           id="status"
@@ -114,33 +148,36 @@ export default function FormChamado({
           <option value="em_andamento">Em andamento</option>
           <option value="fechado">Fechado</option>
         </Campo>
+
+        <Campo
+          rotulo="Categoria"
+          id="categoria_id"
+          name="categoria_id"
+          value={dados.categoria_id}
+          onChange={mudar}
+          erro={erros.categoria_id}
+        >
+          <option value="">Escolha...</option>
+          {categorias.map((categoria) => (
+            <option key={categoria.id} value={categoria.id}>
+              {categoria.nome}
+            </option>
+          ))}
+        </Campo>
       </div>
 
-      <Campo
-        rotulo="Categoria"
-        id="categoria_id"
-        name="categoria_id"
-        value={dados.categoria_id}
-        onChange={mudar}
-        erro={erros.categoria_id}
-      >
-        <option value="">Escolha...</option>
-        {categorias.map((categoria) => (
-          <option key={categoria.id} value={categoria.id}>
-            {categoria.nome}
-          </option>
-        ))}
-      </Campo>
-
-      <Campo
-        rotulo="Descrição"
-        id="descricao"
-        name="descricao"
-        multilinha
-        value={dados.descricao}
-        onChange={mudar}
-        erro={erros.descricao}
-      />
+      <div className={styles.grupo}>
+        <Campo
+          rotulo="Descrição"
+          id="descricao"
+          name="descricao"
+          multilinha
+          value={dados.descricao}
+          onChange={mudar}
+          erro={erros.descricao}
+        />
+        <Contador atual={dados.descricao.length} max={LIMITES.descricao} />
+      </div>
 
       <Botao type="submit" disabled={salvando}>
         {salvando ? "Salvando..." : "Salvar"}

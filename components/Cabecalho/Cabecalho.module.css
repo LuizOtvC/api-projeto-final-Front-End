@@ -1,46 +1,20 @@
-:root {
-  /* Paleta de Cores */
-  --cor-fundo: #F4F5EF;
-  --cor-superficie: #FFFFFF;
-  --cor-texto: #13202D;
-  --cor-texto-suave: #5B6670;
-  
-  /* Marca e Ações */
-  --cor-principal: #E07A2E;
-  --cor-principal-escura: #B85F1E;
-  --cor-principal-suave: rgba(224, 122, 46, 0.15); /* Ótimo para foco e badges */
-  
-  /* Feedback */
-  --cor-perigo: #C62828;
-  --cor-ok: #2E7D32;
-  --cor-info: #1565C0;
-  
-  /* Estrutura e Sombras */
-  --cor-borda: #D9DCD3;
-  --cor-borda-hover: #BEC3B6;
-  --sombra-sm: 0 1px 2px rgba(19, 32, 45, 0.05);
-  --sombra-md: 0 4px 12px rgba(19, 32, 45, 0.08);
-  
-  /* Métricas */
-  --raio: 8px;
-  --espaco: 1rem;
-  --transicao: 0.2s cubic-bezier(0.25, 0.8, 0.25, 1);
-}
-
 .cabecalho {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
-  padding: 0.75rem var(--espaco);
-  background: var(--cor-texto);
+  gap: 1rem;
+  padding: 0.85rem var(--espaco);
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  color: var(--cor-texto);
 }
 
 .marca {
-  color: var(--cor-superficie);
-  font-weight: bold;
-  font-size: 1.2rem;
+  color: var(--cor-texto);
+  font-weight: 700;
+  font-size: 1.15rem;
+  letter-spacing: -0.01em;
   text-decoration: none;
 }
 
@@ -48,32 +22,65 @@
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem;
+  gap: 1rem;
 }
 
 .link,
 .ativo {
-  color: var(--cor-superficie);
+  color: var(--cor-texto-suave);
   text-decoration: none;
-  padding: 0.25rem 0;
+  font-size: 0.95rem;
+  font-weight: 500;
+  padding: 0.35rem 0;
   border-bottom: 2px solid transparent;
+  transition: color var(--transicao), border-color var(--transicao);
+}
+
+.link:hover {
+  color: var(--cor-texto);
 }
 
 .ativo {
+  color: var(--cor-texto);
   border-bottom-color: var(--cor-principal);
 }
 
-.menu button {
-  background-color: var(--cor-texto);
-  color: var(--cor-superficie);
-}
-.botao-secundario {
-  
-  color: var(--cor-perigo);
-  border-color: var(--cor-perigo);
+/* Botão de ação principal (+ Novo chamado) */
+.botaoPrincipal {
+  background: var(--cor-principal);
+  color: #ffffff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--raio);
+  transition: background var(--transicao), transform 0.1s ease;
 }
 
-.botao-secundario:hover:not(:disabled) {
+.botaoPrincipal:hover {
+  background: var(--cor-principal-escura);
+}
+
+/* Botão secundário discreto para logout */
+.botaoSair {
+  background: transparent;
+  color: var(--cor-texto-suave);
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  padding: 0.4rem 0.75rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color var(--transicao), border-color var(--transicao), background-color var(--transicao);
+}
+
+.botaoSair:hover {
+  color: var(--cor-texto);
+  border-color: var(--cor-texto-suave);
   background-color: var(--cor-fundo);
-  border-color: var(--cor-borda-hover);
+}
+
+.botaoSair:focus-visible {
+  outline: 2px solid var(--cor-perigo);
+  outline-offset: 2px;
 }

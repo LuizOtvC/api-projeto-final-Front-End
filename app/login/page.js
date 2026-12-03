@@ -53,7 +53,7 @@ export default function Login() {
         {enviando ? "Entrando..." : "Entrar"}
       </Botao>
       <p>
-        Não tem conta? <Link href="/cadastro">Cadastre-se</Link>
+        Não tem conta? <Link  className={styles.cadastro} href="/cadastro">Cadastre-se</Link>
       </p>
     </form>
   );

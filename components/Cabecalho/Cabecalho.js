@@ -5,13 +5,8 @@ import { usePathname, useRouter } from "next/navigation";
 import { useSessao, sair } from "@/lib/sessao";
 import styles from "./Cabecalho.module.css";
 
-const LINKS = [
-  { href: "/", texto: "Chamados" },
-  { href: "/chamados/novo", texto: "Novo chamado" },
-];
-
 export default function Cabecalho() {
-  const caminho = usePathname(); // a rota atual, ex.: "/receitas/novo"
+  const caminho = usePathname();
   const router = useRouter();
   const { usuario } = useSessao();
 
@@ -23,20 +18,30 @@ export default function Cabecalho() {
   return (
     <header className={styles.cabecalho}>
       <Link href="/" className={styles.marca}>
-        Pagina de Chamados
+        Página de Chamados
       </Link>
+
       <nav className={styles.menu}>
-        {LINKS.map((link) => (
-          <Link
-            key={link.href}
-            href={link.href}
-            className={caminho === link.href ? styles.ativo : styles.link}
-          >
-            {link.texto}
-          </Link>
-        ))}
+        <Link
+          href="/"
+          className={caminho === "/" ? styles.ativo : styles.link}
+        >
+          Chamados
+        </Link>
+
+        <Link
+          href="/chamados/novo"
+          className={styles.botaoPrincipal}
+        >
+          + Novo chamado
+        </Link>
+
         {usuario ? (
-          <button type="button" className="botao-secundario" onClick={fazerLogout}>
+          <button
+            type="button"
+            className={styles.botaoSair}
+            onClick={fazerLogout}
+          >
             Sair ({usuario.nome})
           </button>
         ) : (

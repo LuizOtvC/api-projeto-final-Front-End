@@ -33,3 +33,10 @@
 .linkCadastro a:hover {
   text-decoration: underline;
 }
+
+.cadastro:visited,
+.cadastro{
+  text-decoration: none;
+  color:white;
+}
+ 

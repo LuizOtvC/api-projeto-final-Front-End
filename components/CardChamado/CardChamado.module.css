@@ -1,5 +1,6 @@
 .card {
-  display: block;
+  display: flex;
+  flex-direction: column;
   height: 100%;
   padding: var(--espaco);
   background: var(--cor-superficie);
@@ -7,27 +8,106 @@
   border-radius: var(--raio);
   color: inherit;
   text-decoration: none;
-  transition: transform 0.15s, box-shadow 0.15s;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
 }
 
 .card:hover {
   transform: translateY(-2px);
-  box-shadow: 0 4px 12px rgb(0 0 0 / 0.08);
+  border-color: var(--cor-principal-escura); /* Destaca a borda no dark mode */
+  box-shadow: 0 6px 16px rgb(0 0 0 / 0.25);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--cor-principal-escura);
+  outline-offset: 2px;
+}
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
 }
 
 .categoria {
-  font-size: 0.8rem;
-  font-weight: bold;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
   color: var(--cor-principal-escura);
   text-transform: uppercase;
 }
 
-.titulo {
-  margin: 0.25rem 0;
-  font-size: 1.2rem;
+.id {
+  font-size: 0.75rem;
+  color: var(--cor-texto-suave);
+  transition: color 0.15s ease;
 }
 
-.info {
-  margin: 0;
+.card:hover .id {
+  color: inherit;
+}
+
+.titulo {
+  margin: 0.5rem 0 1rem 0;
+  font-size: 1.15rem;
+  line-height: 1.3;
+  flex-grow: 1; /* Empurra o rodapé sempre para a base do card */
+}
+
+.rodape {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-weight: 500;
+  background: rgb(255 255 255 / 0.05);
   color: var(--cor-texto-suave);
+}
+
+.bolinha {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+/* Cores semânticas para Status */
+.status_aberto {
+  background: rgb(34 197 94 / 0.15);
+  color: #4ade80;
+}
+
+.status_em_andamento {
+  background: rgb(234 179 8 / 0.15);
+  color: #facc15;
+}
+
+.status_fechado {
+  background: rgba(25, 123, 214, 0.315);
+  color: #2062f1;
+}
+
+/* Cores semânticas para Prioridade */
+.prioridade_alta {
+  background: rgb(239 68 68 / 0.15);
+  color: #f85b5b;
+}
+
+.prioridade_media {
+  background: rgb(245 158 11 / 0.15);
+  color: #fdb808;
+}
+
+.prioridade_baixa {
+  background: rgba(59, 141, 57, 0.15);
+  color: #16ee28;
 }

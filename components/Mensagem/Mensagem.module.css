@@ -3,22 +3,23 @@
   padding: 0.75rem 1rem;
   border-radius: var(--raio);
   border-left: 4px solid;
+  font-weight: 500;
 }
 
 .erro {
-  background: #fdecea;
+  background: color-mix(in srgb, var(--cor-perigo) 15%, var(--cor-superficie));
   border-color: var(--cor-perigo);
   color: var(--cor-perigo);
 }
 
 .sucesso {
-  background: #e8f5e9;
+  background: color-mix(in srgb, var(--cor-ok) 15%, var(--cor-superficie));
   border-color: var(--cor-ok);
   color: var(--cor-ok);
 }
 
 .info {
-  background: #e3f0fb;
+  background: color-mix(in srgb, var(--cor-info) 15%, var(--cor-superficie));
   border-color: var(--cor-info);
   color: var(--cor-info);
 }
