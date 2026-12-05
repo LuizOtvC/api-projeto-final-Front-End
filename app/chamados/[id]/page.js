@@ -6,7 +6,6 @@ import Carregando from "@/components/Carregando/Carregando";
 import FormChamado from "@/components/FormChamado/FormChamado";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import RotaProtegida from "@/components/RotaProtegida/RotaProtegida";
-import { useParams } from "next/navigation";
 import {
   atualizarChamado,
   buscarChamado,
