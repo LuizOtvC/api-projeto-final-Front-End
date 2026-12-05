@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { useParams } from "next/navigation";
 import Carregando from "@/components/Carregando/Carregando";
 import FormChamado from "@/components/FormChamado/FormChamado";
 import Mensagem from "@/components/Mensagem/Mensagem";
