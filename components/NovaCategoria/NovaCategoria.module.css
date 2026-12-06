@@ -1,0 +1,55 @@
+.caixa {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 1rem 0;
+}
+
+.campo {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid #b3001e;
+  border-radius: 6px;
+  background: #111;
+  color: #fff;
+  transition: box-shadow 0.2s;
+}
+
+.campo:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px rgba(179, 0, 30, 0.5);
+}
+
+.botao {
+  padding: 0.5rem 1rem;
+  border: 0;
+  border-radius: 6px;
+  background: #b3001e;
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+}
+
+.botao:hover:not(:disabled) {
+  background: #8f0018;
+  transform: translateY(-1px);
+}
+
+.botao:disabled,
+.campo:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.contador {
+  width: 100%;
+  margin: 0;
+  font-size: 0.85rem;
+  opacity: 0.8;
+}
+
+.erro {
+  width: 100%;
+  margin: 0;
+  color: #ff6b81;
+}

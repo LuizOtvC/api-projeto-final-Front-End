@@ -30,6 +30,13 @@ export default function Cabecalho() {
         </Link>
 
         <Link
+          href="/categorias/nova"
+          className={caminho === "/categorias/nova" ? styles.ativo : styles.link}
+        >
+          Nova categoria
+        </Link>
+
+        <Link
           href="/chamados/novo"
           className={styles.botaoPrincipal}
         >

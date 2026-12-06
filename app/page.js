@@ -6,12 +6,14 @@ import Carregando from "@/components/Carregando/Carregando";
 import FiltroCategorias from "@/components/FiltroCategorias/FiltroCategorias";
 import Mensagem from "@/components/Mensagem/Mensagem";
 import { listarCategorias, listarChamados } from "@/lib/banco";
+import { normalizar } from "@/lib/texto";
 import styles from "./page.module.css";
 
 export default function PaginaInicial() {
   const [chamados, setChamados] = useState([]);
   const [categorias, setCategorias] = useState([]);
   const [categoria, setCategoria] = useState(0); // 0 = todas
+  const [busca, setBusca] = useState(""); // texto digitado
   const [carregando, setCarregando] = useState(true);
   const [erro, setErro] = useState("");
 
@@ -29,10 +31,18 @@ export default function PaginaInicial() {
   if (carregando) return <Carregando />;
   if (erro) return <Mensagem tipo="erro">{erro}</Mensagem>;
 
-  const visiveis =
-    categoria === 0
-      ? chamados
-      : chamados.filter((r) => r.categoria_id === categoria);
+  const termo = normalizar(busca.trim());
+
+  // os dois filtros valem ao mesmo tempo: categoria E texto
+  const visiveis = chamados.filter((chamado) => {
+    const daCategoria = categoria === 0 || chamado.categoria_id === categoria;
+    // alguma palavra do título começa com o texto digitado.
+    // só o título inteiro: troque por normalizar(chamado.titulo).startsWith(termo)
+    // em qualquer lugar: troque por normalizar(chamado.titulo).includes(termo)
+    const doTexto =
+      termo === "" || ` ${normalizar(chamado.titulo)}`.includes(` ${termo}`);
+    return daCategoria && doTexto;
+  });
 
   return (
     <>
@@ -40,10 +50,16 @@ export default function PaginaInicial() {
       <FiltroCategorias
         categorias={categorias}
         selecionada={categoria}
-        aoMudar={setCategoria}
+        aoSelecionar={setCategoria}
+        busca={busca}
+        aoBuscar={setBusca}
       />
       {visiveis.length === 0 && (
-        <Mensagem>Nenhum chamado nesta categoria.</Mensagem>
+        <Mensagem>
+          {chamados.length === 0
+            ? "Nenhum chamado cadastrado."
+            : "Nenhum chamado encontrado."}
+        </Mensagem>
       )}
       <ul className={styles.grade}>
         {visiveis.map((chamado) => (
@@ -53,5 +69,3 @@ export default function PaginaInicial() {
     </>
   );
 }
-
-//fazer o site da cor carmim com preto, tem que ter animações curtas, #b3001e a cor
