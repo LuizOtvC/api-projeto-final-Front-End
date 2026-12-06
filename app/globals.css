@@ -570,3 +570,8 @@ form textarea {
   background: rgba(239, 68, 68, 0.12);
   color: #ef4444;
 }
+
+a,
+a:visited {
+  color: #fff;
+}

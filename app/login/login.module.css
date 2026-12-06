@@ -34,9 +34,14 @@
   text-decoration: underline;
 }
 
-.cadastro:visited,
-.cadastro{
+.cadastro,
+.cadastro:visited {
+  color: #fff;
+  font-weight: 600;
   text-decoration: none;
-  color:white;
+}
+
+.cadastro:hover {
+  text-decoration: underline;
 }
  

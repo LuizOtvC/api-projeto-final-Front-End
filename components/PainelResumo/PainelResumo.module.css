@@ -1,0 +1,56 @@
+.painel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  gap: 0.75rem;
+  margin-bottom: var(--espaco, 1rem);
+}
+
+.cartao {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 0.15rem;
+  padding: 0.75rem 1rem;
+  background: var(--cor-superficie);
+  color: inherit;
+  border: 1px solid var(--cor-borda);
+  border-radius: var(--raio);
+  cursor: pointer;
+  text-align: left;
+  transition: transform 0.15s, border-color 0.15s;
+}
+
+.cartao:hover {
+  transform: translateY(-2px);
+  border-color: #e5e7eb;
+}
+
+.cartao:focus-visible {
+  outline: 2px solid #e5e7eb;
+  outline-offset: 2px;
+}
+
+.ativo {
+  border-color: #e5e7eb;
+  box-shadow: 0 0 0 1px #e5e7eb;
+}
+
+.numero {
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.rotulo {
+  font-size: 0.85rem;
+  opacity: 0.75;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartao {
+    transition: none;
+  }
+  .cartao:hover {
+    transform: none;
+  }
+}

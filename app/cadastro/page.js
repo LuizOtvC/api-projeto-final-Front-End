@@ -5,7 +5,9 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import Botao from "@/components/Botao/Botao";
 import Campo from "@/components/Campo/Campo";
+import CampoSenha from "@/components/CampoSenha/CampoSenha";
 import Mensagem from "@/components/Mensagem/Mensagem";
+import ChecklistSenha, { senhaForte } from "@/components/CheckListSenha/CheckListSenha";
 import { cadastrarUsuario } from "@/lib/banco";
 import styles from "../login/login.module.css";
 
@@ -15,9 +17,9 @@ export default function Cadastro() {
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
 
-  const mudar = (event) => {
-    const { name, value } = event.target;
-    setDados({ ...dados, [name]: value });
+  const mudar = (campo) => (event) => {
+    const valor = event.target.value;
+    setDados((atual) => ({ ...atual, [campo]: valor }));
   };
 
   const enviar = async (event) => {
@@ -42,7 +44,7 @@ export default function Cadastro() {
         id="nome"
         name="nome"
         value={dados.nome}
-        onChange={mudar}
+        onChange={mudar("nome")}
       />
       <Campo
         rotulo="E-mail"
@@ -50,21 +52,21 @@ export default function Cadastro() {
         name="email"
         type="email"
         value={dados.email}
-        onChange={mudar}
+        onChange={mudar("email")}
       />
-      <Campo
+      <CampoSenha
         rotulo="Senha"
         id="senha"
-        name="senha"
-        type="password"
         value={dados.senha}
-        onChange={mudar}
+        onChange={mudar("senha")}
+        autoComplete="new-password"
       />
-      <Botao type="submit" disabled={enviando}>
+      <ChecklistSenha senha={dados.senha} />
+      <Botao type="submit" disabled={enviando || !senhaForte(dados.senha)}>
         {enviando ? "Criando..." : "Criar conta"}
       </Botao>
       <p>
-        Já tem conta? <Link href="/login">Entrar</Link>
+        Já tem conta? <Link className={styles.cadastro} href="/login">Entrar</Link>
       </p>
     </form>
   );
