@@ -575,3 +575,70 @@ a,
 a:visited {
   color: #fff;
 }
+
+
+/* Visualização de chamado */
+
+.detalhe-chamado {
+  max-width: 800px;
+  animation: entrar 0.5s ease both;
+}
+
+.detalhe-voltar {
+  display: inline-flex;
+  text-decoration: none;
+  margin-bottom: 1.5rem;
+}
+
+.detalhe-chamado__painel {
+  padding: 2rem;
+  border: 1px solid var(--cor-borda);
+  border-left: 4px solid var(--cor-principal);
+  border-radius: var(--raio);
+  background: var(--cor-superficie);
+  box-shadow: var(--sombra-md);
+}
+
+.detalhe-chamado__titulo {
+  margin: 0.75rem 0 0.25rem;
+  font-size: clamp(1.5rem, 4vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.detalhe-chamado__categoria {
+  color: var(--cor-destaque-texto);
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+.detalhe-chamado__separador {
+  border: 0;
+  border-top: 1px solid var(--cor-borda);
+  margin: 1.5rem 0;
+}
+
+.detalhe-chamado__rotulo {
+  color: var(--cor-texto-suave);
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 0.75rem;
+}
+
+.detalhe-chamado__descricao {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  line-height: 1.8;
+  color: var(--cor-texto);
+}
+
+.detalhe-chamado__aviso {
+  margin-top: 1rem;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  .detalhe-chamado__painel {
+    padding: 1.25rem;
+  }
+}

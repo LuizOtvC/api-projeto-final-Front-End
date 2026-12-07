@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useSearchParams, useRouter } from "next/navigation";
 import Botao from "@/components/Botao/Botao";
 import Campo from "@/components/Campo/Campo";
 import Mensagem from "@/components/Mensagem/Mensagem";
@@ -10,9 +10,11 @@ import { fazerLogin } from "@/lib/banco";
 import { entrar } from "@/lib/sessao";
 import styles from "./login.module.css";
 
+
 export default function Login() {
   const router = useRouter();
   const [email, setEmail] = useState("");
+  const searchParams = useSearchParams();
   const [senha, setSenha] = useState("");
   const [erro, setErro] = useState("");
   const [enviando, setEnviando] = useState(false);
@@ -24,7 +26,14 @@ export default function Login() {
     try {
       const resposta = await fazerLogin({ email, senha }); // { token, nome }
       entrar(resposta.token, resposta.nome); // guarda a sessão
-      router.replace("/");
+      const voltar = searchParams.get("voltar");
+
+const destino =
+  voltar && voltar.startsWith("/") && !voltar.startsWith("//")
+    ? voltar
+    : "/";
+
+router.replace(destino);
     } catch (e) {
       setErro(e.message); // 400 ou 401
       setEnviando(false);
