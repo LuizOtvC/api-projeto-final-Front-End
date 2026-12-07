@@ -18,7 +18,7 @@ export default function Cabecalho() {
   return (
     <header className={styles.cabecalho}>
       <Link href="/" className={styles.marca}>
-        Página de Chamados
+        ResolveAí
       </Link>
 
       <nav className={styles.menu}>
